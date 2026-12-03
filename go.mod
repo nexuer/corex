@@ -6,8 +6,8 @@ require (
 	buf.build/go/protovalidate v1.4.0
 	entgo.io/ent v0.14.6
 	github.com/go-kratos/kratos/v3 v3.0.0
-	github.com/jackc/pgx/v5 v5.11.0
-	github.com/jackc/puddle/v2 v2.2.2
+	github.com/jackc/pgx/v5 v5.13.0
+	github.com/jackc/puddle/v2 v2.2.3
 	github.com/nexuer/errors v0.0.4
 	github.com/nexuer/ghttp v0.0.4
 	github.com/nexuer/log v0.0.5
