@@ -9,37 +9,32 @@ import (
 	kratoshttp "github.com/go-kratos/kratos/v3/transport/http"
 	"github.com/nexuer/errors"
 	"github.com/nexuer/errors/reasons"
+	"github.com/nexuer/log/logmgr"
 
 	"github.com/nexuer/ghttp"
 	"github.com/nexuer/ghttp/encoding"
-	"github.com/nexuer/log"
 )
 
 type serverRuntime struct {
-	logger       log.Printer
+	logger       logmgr.Printer
 	negotiator   *ghttp.AcceptNegotiator
 	maxBodyBytes int64
 }
 
-func newServerRuntime(c options) (*serverRuntime, error) {
-	logger := c.logger
-	if logger == nil {
-		logger = log.NewPrinter(log.Default())
-	}
-
+func newServerRuntime(opt options) (*serverRuntime, error) {
 	var negotiator *ghttp.AcceptNegotiator
-	if len(c.accept) > 0 {
+	if len(opt.accept) > 0 {
 		var err error
-		negotiator, err = ghttp.NewAcceptNegotiator(c.accept...)
+		negotiator, err = ghttp.NewAcceptNegotiator(opt.accept...)
 		if err != nil {
-			return nil, fmt.Errorf("http: invalid response media types %q: %w", c.accept, err)
+			return nil, fmt.Errorf("http: invalid response media types %q: %w", opt.accept, err)
 		}
 	}
 
 	return &serverRuntime{
-		logger:       logger,
+		logger:       opt.logger,
 		negotiator:   negotiator,
-		maxBodyBytes: c.maxBodyBytes,
+		maxBodyBytes: opt.maxBodyBytes,
 	}, nil
 }
 

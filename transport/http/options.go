@@ -5,11 +5,11 @@ import (
 
 	kratoshttp "github.com/go-kratos/kratos/v3/transport/http"
 	"github.com/nexuer/corex/middleware"
-	"github.com/nexuer/log"
+	"github.com/nexuer/log/logmgr"
 )
 
 type options struct {
-	logger        log.Printer
+	logger        logmgr.Printer
 	accept        []string
 	maxBodyBytes  int64
 	filters       []FilterFunc
@@ -21,7 +21,7 @@ type ServerOption func(*options)
 
 // Logger sets the logger used by the default HTTP handlers.
 // A nil logger uses the default logger.
-func Logger(logger log.Printer) ServerOption {
+func Logger(logger logmgr.Printer) ServerOption {
 	return func(o *options) { o.logger = logger }
 }
 

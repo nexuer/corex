@@ -56,7 +56,7 @@ func run(cmd *cobra.Command) error {
 	fs := flag.NewFlagSet("logging", flag.ContinueOnError)
 	logmgr.AddFlags(fs)
 	cmd.PersistentFlags().AddGoFlagSet(fs)
-	fields := log.DefaultFields
+	fields := log.DefaultFields()
 	if cmd.Version != "" {
 		fields = append(fields, log.String("version", cmd.Version))
 	}
